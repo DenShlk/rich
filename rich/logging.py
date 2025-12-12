@@ -46,6 +46,7 @@ class RichHandler(Handler):
         locals_max_length (int, optional): Maximum length of containers before abbreviating, or None for no abbreviation.
             Defaults to 10.
         locals_max_string (int, optional): Maximum length of string before truncating, or None to disable. Defaults to 80.
+        locals_max_depth (int, optional): Maximum depth of containers before abbreviating, or None for no maximum.
         log_time_format (Union[str, TimeFormatterCallable], optional): If ``log_time`` is enabled, either string for strftime or callable that formats the time. Defaults to "[%x %X] ".
         keywords (List[str], optional): List of words to highlight instead of ``RichHandler.KEYWORDS``.
     """
@@ -85,6 +86,7 @@ class RichHandler(Handler):
         tracebacks_max_frames: int = 100,
         locals_max_length: int = 10,
         locals_max_string: int = 80,
+        locals_max_depth: Optional[int] = None,
         log_time_format: Union[str, FormatTimeCallable] = "[%x %X]",
         keywords: Optional[List[str]] = None,
     ) -> None:
@@ -112,6 +114,7 @@ class RichHandler(Handler):
         self.tracebacks_code_width = tracebacks_code_width
         self.locals_max_length = locals_max_length
         self.locals_max_string = locals_max_string
+        self.locals_max_depth = locals_max_depth
         self.keywords = keywords
 
     def get_level_text(self, record: LogRecord) -> Text:
@@ -153,6 +156,7 @@ class RichHandler(Handler):
                 show_locals=self.tracebacks_show_locals,
                 locals_max_length=self.locals_max_length,
                 locals_max_string=self.locals_max_string,
+                locals_max_depth=self.locals_max_depth,
                 suppress=self.tracebacks_suppress,
                 max_frames=self.tracebacks_max_frames,
             )
