@@ -124,6 +124,25 @@ def test_print_exception_locals():
     assert "console = <console width=100 None>" in exception_text
 
 
+def test_locals_max_depth():
+    console = Console(width=80, file=io.StringIO(), color_system=None)
+    try:
+        data = {"a": {"b": {"c": 1}}}
+        1 / 0
+    except Exception:
+        exc_type, exc_value, tb = sys.exc_info()
+        traceback = Traceback.from_exception(
+            exc_type,
+            exc_value,
+            tb,
+            show_locals=True,
+            locals_max_depth=1,
+        )
+        console.print(traceback)
+    exception_text = console.file.getvalue()
+    assert "data = {'a': {...}}" in exception_text
+
+
 def test_syntax_error():
     console = Console(width=100, file=io.StringIO())
     try:
